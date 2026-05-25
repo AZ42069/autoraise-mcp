@@ -15,7 +15,7 @@ In AutoRaise, go to **Settings → My Account → Claude / API Access** and gene
 ### Claude Code (one command)
 
 ```bash
-claude mcp add autoraise -e AUTORAISE_API_KEY=ark_live_xxx -- uvx autoraise-mcp
+claude mcp add autoraise -e AUTORAISE_API_KEY=ark_live_xxx -- uvx --from git+https://github.com/AZ42069/autoraise-mcp autoraise-mcp
 ```
 
 ### Claude Desktop
@@ -27,14 +27,16 @@ Add this to your `claude_desktop_config.json`:
   "mcpServers": {
     "autoraise": {
       "command": "uvx",
-      "args": ["autoraise-mcp"],
+      "args": ["--from", "git+https://github.com/AZ42069/autoraise-mcp", "autoraise-mcp"],
       "env": { "AUTORAISE_API_KEY": "ark_live_xxx" }
     }
   }
 }
 ```
 
-(`uvx` comes with [uv](https://docs.astral.sh/uv/). If you'd rather use pip: `pip install autoraise-mcp` and use `"command": "autoraise-mcp"`.)
+(`uvx` comes with [uv](https://docs.astral.sh/uv/). If you'd rather use pip: `pip install git+https://github.com/AZ42069/autoraise-mcp` and use `"command": "autoraise-mcp"`.)
+
+> Coming soon: a PyPI release so the command shortens to `uvx autoraise-mcp`.
 
 Restart Claude and the AutoRaise tools will be available.
 
