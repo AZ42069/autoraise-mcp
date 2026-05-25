@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "autoraise-mcp"
+version = "0.1.0"
+description = "MCP server for AutoRaise — use your AutoRaise fundraising data from Claude."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "AutoRaise" }]
+keywords = ["mcp", "autoraise", "claude", "fundraising", "model-context-protocol"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "mcp>=1.2.0",
+    "httpx>=0.27",
+]
+
+[project.urls]
+Homepage = "https://autoraise.app"
+Repository = "https://github.com/AZ42069/autoraise-mcp"
+
+[project.scripts]
+autoraise-mcp = "autoraise_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/autoraise_mcp"]
